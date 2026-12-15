@@ -1,0 +1,28 @@
+{
+  "name": "looply",
+  "version": "1.0.0",
+  "description": "Looply \u2014 a money-free skill exchange marketplace for university students",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npm install --prefix client",
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm:server\" \"npm run dev --prefix client\"",
+    "server": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "build": "npm run build --prefix client",
+    "start": "npm run build && node --disable-warning=ExperimentalWarning server/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning server/seed.js --reset"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

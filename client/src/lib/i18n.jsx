@@ -1,0 +1,137 @@
+import { createContext, useContext, useEffect, useState } from 'react';
+
+// Multi-language support: English, اردو (Urdu, RTL), العربية (Arabic, RTL)
+export const LANGS = [
+  { code: 'en', label: 'English', dir: 'ltr' },
+  { code: 'ur', label: 'اردو', dir: 'rtl' },
+  { code: 'ar', label: 'العربية', dir: 'rtl' },
+];
+
+const D = {
+  en: {
+    tagline: 'Learn. Teach. Repeat.',
+    'nav.market': 'Marketplace', 'nav.matches': 'Matches', 'nav.swaps': 'Exchanges', 'nav.messages': 'Messages', 'nav.analytics': 'Analytics',
+    'nav.passport': 'Skill Passport', 'nav.profile': 'View profile', 'nav.edit': 'Edit profile & skills', 'nav.logout': 'Log out',
+    'nav.login': 'Log in', 'nav.start': 'Get started', 'nav.how': 'How it works', 'nav.features': 'Features', 'nav.stories': 'Stories', 'nav.me': 'Me',
+    'hero.badge': 'Free skill exchange for university students',
+    'hero.t1': 'Trade what you know', 'hero.t2': 'for what you', 'hero.t3': 'want to learn.',
+    'hero.lead': 'Looply pairs you with classmates who want your skills — and have the ones you’re after. Swap an hour for an hour. No money, ever.',
+    'hero.cta': 'Start swapping', 'hero.demo': 'Try a demo account', 'hero.note': 'Free · No credit card · 2-minute setup',
+    'land.built': 'Built for students across departments',
+    'land.how': 'How it works', 'land.howTitle': 'From “I wish I knew” to “I can teach that” in three steps',
+    'land.s1': 'List your skills', 'land.s1d': 'Add what you can teach and what you want to learn. AI can pick skills out of your bio.',
+    'land.s2': 'Get matched', 'land.s2d': 'Our engine ranks perfect two-way swaps by skill fit, schedule and reputation.',
+    'land.s3': 'Swap and grow', 'land.s3d': 'Chat, plan sessions in the Learning Studio and earn certificates in your Skill Passport.',
+    'land.featTitle': 'Everything a swap needs, in one place',
+    'f.msg': 'Messages', 'f.msgd': 'Chat with your partner and share links, notes and files.',
+    'f.studio': 'Learning Studio', 'f.studiod': 'Shared whiteboard, assignments and session notes for every swap.',
+    'f.pass': 'Skill Passport', 'f.passd': 'Certificates, endorsements and achievements you can show off.',
+    'f.ana': 'Analytics', 'f.anad': 'Track your progress — and get your yearly Skill Wrapped.',
+    'f.match': 'Smart matching', 'f.matchd': 'Two-way swaps, 3-way swap chains and clear “why” for every match.',
+    'f.lang': 'Your language', 'f.langd': 'Use Looply in English, Urdu or Arabic.',
+    'land.storiesTitle': 'What students say after a swap',
+    'land.ctaTitle': 'Your skills are the currency.', 'land.ctaText': 'Sign up, add two skills, and see who on campus is waiting to swap with you.',
+    'stat.students': 'Students', 'stat.skills': 'Skills on offer', 'stat.swaps': 'Swaps started', 'stat.hours': 'Hours of learning',
+    'swap.youTeach': 'You teach', 'swap.teaches': 'teaches', 'swap.confirmed': 'Swap confirmed!', 'swap.confirmedText': 'You’re now learning partners. Your 4-week plan is ready in the Learning Studio.',
+    'market.eyebrow': 'Skill marketplace', 'market.title': 'What do you want to learn?', 'market.skills': 'Skills', 'market.students': 'Students', 'market.all': 'All', 'market.filters': 'Filters',
+    'market.searchSkills': 'Search skills — Python, Figma, Video Editing…', 'market.searchStudents': 'Search students by skill, name or department…',
+    'matches.eyebrow': 'Skill matching', 'matches.title': 'Your matches', 'matches.sub': 'Ranked by two-way skill fit, teacher level, shared free days, meeting mode and reputation.',
+    'matches.perfect': 'Perfect swaps', 'matches.mutual': 'Perfect swaps', 'matches.learn': 'Can teach you', 'matches.teach': 'Want your skills', 'matches.related': 'Related', 'matches.chains': 'Swap chains',
+    'swaps.eyebrow': 'Exchange dashboard', 'swaps.title': 'Your exchanges', 'swaps.pending': 'Pending', 'swaps.active': 'Active', 'swaps.completed': 'Completed', 'swaps.closed': 'Declined & cancelled',
+    'btn.propose': 'Propose swap', 'btn.profile': 'Profile', 'btn.accept': 'Accept', 'btn.decline': 'Decline', 'btn.withdraw': 'Withdraw', 'btn.studio': 'Open studio', 'btn.message': 'Message',
+    'btn.logSession': 'Log session', 'btn.complete': 'Mark completed', 'btn.rate': 'Rate', 'btn.certificate': 'Certificate', 'btn.send': 'Send', 'btn.save': 'Save', 'btn.findMatches': 'Find matches',
+    'msg.title': 'Messages', 'msg.empty': 'Pick a conversation', 'msg.placeholder': 'Write a message…', 'msg.share': 'Share a resource', 'msg.link': 'Link', 'msg.file': 'File',
+    'studio.title': 'Learning Studio', 'studio.board': 'Whiteboard', 'studio.tasks': 'Assignments', 'studio.notes': 'Session notes', 'studio.plan': 'Learning plan',
+    'pass.title': 'Skill Passport', 'pass.certs': 'Certificates', 'pass.endorse': 'Endorsements', 'pass.ach': 'Achievements',
+    'ana.title': 'Analytics', 'ana.sub': 'Your learning progress at a glance.', 'ana.wrapped': 'Play my Skill Wrapped',
+  },
+  ur: {
+    tagline: 'سیکھو۔ سکھاؤ۔ دہراؤ۔',
+    'nav.market': 'مارکیٹ پلیس', 'nav.matches': 'میچز', 'nav.swaps': 'تبادلے', 'nav.messages': 'پیغامات', 'nav.analytics': 'تجزیہ',
+    'nav.passport': 'اسکل پاسپورٹ', 'nav.profile': 'پروفائل دیکھیں', 'nav.edit': 'پروفائل اور اسکلز', 'nav.logout': 'لاگ آؤٹ',
+    'nav.login': 'لاگ اِن', 'nav.start': 'شروع کریں', 'nav.how': 'کیسے کام کرتا ہے', 'nav.features': 'خصوصیات', 'nav.stories': 'کہانیاں', 'nav.me': 'میں',
+    'hero.badge': 'یونیورسٹی طلبہ کے لیے مفت اسکل ایکسچینج',
+    'hero.t1': 'جو آپ جانتے ہیں', 'hero.t2': 'اس کے بدلے وہ سیکھیں', 'hero.t3': 'جو آپ سیکھنا چاہتے ہیں۔',
+    'hero.lead': 'لوپلی آپ کو ایسے ہم جماعتوں سے ملاتا ہے جنہیں آپ کی اسکل چاہیے اور جن کے پاس وہ اسکل ہے جو آپ سیکھنا چاہتے ہیں۔ ایک گھنٹے کے بدلے ایک گھنٹہ۔ پیسے کبھی نہیں۔',
+    'hero.cta': 'تبادلہ شروع کریں', 'hero.demo': 'ڈیمو اکاؤنٹ آزمائیں', 'hero.note': 'مفت · کوئی کارڈ نہیں · دو منٹ میں سیٹ اپ',
+    'land.built': 'ہر شعبے کے طلبہ کے لیے',
+    'land.how': 'طریقہ کار', 'land.howTitle': 'تین آسان مراحل میں سیکھنا اور سکھانا',
+    'land.s1': 'اپنی اسکلز لکھیں', 'land.s1d': 'جو آپ سکھا سکتے ہیں اور جو سیکھنا چاہتے ہیں، شامل کریں۔ AI آپ کے تعارف سے اسکلز تجویز کرتا ہے۔',
+    'land.s2': 'میچ حاصل کریں', 'land.s2d': 'ہمارا انجن دو طرفہ بہترین تبادلے اسکل، وقت اور ریٹنگ کے لحاظ سے ترتیب دیتا ہے۔',
+    'land.s3': 'تبادلہ کریں اور آگے بڑھیں', 'land.s3d': 'چیٹ کریں، لرننگ اسٹوڈیو میں سیشن پلان کریں اور اسکل پاسپورٹ میں سرٹیفکیٹ کمائیں۔',
+    'land.featTitle': 'تبادلے کے لیے سب کچھ ایک جگہ',
+    'f.msg': 'پیغامات', 'f.msgd': 'اپنے پارٹنر سے بات کریں اور لنکس، نوٹس اور فائلیں شیئر کریں۔',
+    'f.studio': 'لرننگ اسٹوڈیو', 'f.studiod': 'ہر تبادلے کے لیے وائٹ بورڈ، اسائنمنٹس اور سیشن نوٹس۔',
+    'f.pass': 'اسکل پاسپورٹ', 'f.passd': 'سرٹیفکیٹس، توثیق اور کامیابیاں۔',
+    'f.ana': 'تجزیہ', 'f.anad': 'اپنی پیش رفت دیکھیں اور اپنا اسکل ریپڈ حاصل کریں۔',
+    'f.match': 'سمارٹ میچنگ', 'f.matchd': 'دو طرفہ تبادلے، تین افراد کی زنجیر اور ہر میچ کی وجہ۔',
+    'f.lang': 'آپ کی زبان', 'f.langd': 'لوپلی انگریزی، اردو یا عربی میں استعمال کریں۔',
+    'land.storiesTitle': 'تبادلے کے بعد طلبہ کیا کہتے ہیں',
+    'land.ctaTitle': 'آپ کی اسکلز ہی آپ کی کرنسی ہیں۔', 'land.ctaText': 'سائن اپ کریں، دو اسکلز شامل کریں اور دیکھیں کون آپ سے تبادلہ کرنا چاہتا ہے۔',
+    'stat.students': 'طلبہ', 'stat.skills': 'دستیاب اسکلز', 'stat.swaps': 'تبادلے', 'stat.hours': 'سیکھنے کے گھنٹے',
+    'swap.youTeach': 'آپ سکھائیں گے', 'swap.teaches': 'سکھائیں گے', 'swap.confirmed': 'تبادلہ طے ہو گیا!', 'swap.confirmedText': 'اب آپ لرننگ پارٹنر ہیں۔ آپ کا چار ہفتوں کا پلان لرننگ اسٹوڈیو میں تیار ہے۔',
+    'market.eyebrow': 'اسکل مارکیٹ پلیس', 'market.title': 'آپ کیا سیکھنا چاہتے ہیں؟', 'market.skills': 'اسکلز', 'market.students': 'طلبہ', 'market.all': 'سب', 'market.filters': 'فلٹرز',
+    'market.searchSkills': 'اسکلز تلاش کریں — Python، Figma…', 'market.searchStudents': 'اسکل، نام یا شعبے سے طلبہ تلاش کریں…',
+    'matches.eyebrow': 'اسکل میچنگ', 'matches.title': 'آپ کے میچز', 'matches.sub': 'دو طرفہ اسکل، استاد کی مہارت، فارغ دن اور ریٹنگ کے لحاظ سے ترتیب۔',
+    'matches.perfect': 'بہترین تبادلے', 'matches.mutual': 'بہترین تبادلے', 'matches.learn': 'آپ کو سکھا سکتے ہیں', 'matches.teach': 'آپ کی اسکل چاہتے ہیں', 'matches.related': 'متعلقہ', 'matches.chains': 'تبادلے کی زنجیریں',
+    'swaps.eyebrow': 'ایکسچینج ڈیش بورڈ', 'swaps.title': 'آپ کے تبادلے', 'swaps.pending': 'زیرِ التوا', 'swaps.active': 'جاری', 'swaps.completed': 'مکمل', 'swaps.closed': 'مسترد اور منسوخ',
+    'btn.propose': 'تبادلے کی درخواست', 'btn.profile': 'پروفائل', 'btn.accept': 'قبول کریں', 'btn.decline': 'مسترد کریں', 'btn.withdraw': 'واپس لیں', 'btn.studio': 'اسٹوڈیو کھولیں', 'btn.message': 'پیغام',
+    'btn.logSession': 'سیشن درج کریں', 'btn.complete': 'مکمل کریں', 'btn.rate': 'ریٹ کریں', 'btn.certificate': 'سرٹیفکیٹ', 'btn.send': 'بھیجیں', 'btn.save': 'محفوظ کریں', 'btn.findMatches': 'میچز تلاش کریں',
+    'msg.title': 'پیغامات', 'msg.empty': 'کوئی گفتگو منتخب کریں', 'msg.placeholder': 'پیغام لکھیں…', 'msg.share': 'وسائل شیئر کریں', 'msg.link': 'لنک', 'msg.file': 'فائل',
+    'studio.title': 'لرننگ اسٹوڈیو', 'studio.board': 'وائٹ بورڈ', 'studio.tasks': 'اسائنمنٹس', 'studio.notes': 'سیشن نوٹس', 'studio.plan': 'لرننگ پلان',
+    'pass.title': 'اسکل پاسپورٹ', 'pass.certs': 'سرٹیفکیٹس', 'pass.endorse': 'توثیق', 'pass.ach': 'کامیابیاں',
+    'ana.title': 'تجزیہ', 'ana.sub': 'آپ کی سیکھنے کی پیش رفت ایک نظر میں۔', 'ana.wrapped': 'میرا اسکل ریپڈ دیکھیں',
+  },
+  ar: {
+    tagline: 'تعلّم. علّم. كرّر.',
+    'nav.market': 'السوق', 'nav.matches': 'المطابقات', 'nav.swaps': 'التبادلات', 'nav.messages': 'الرسائل', 'nav.analytics': 'التحليلات',
+    'nav.passport': 'جواز المهارات', 'nav.profile': 'عرض الملف', 'nav.edit': 'تعديل الملف والمهارات', 'nav.logout': 'تسجيل الخروج',
+    'nav.login': 'تسجيل الدخول', 'nav.start': 'ابدأ الآن', 'nav.how': 'كيف يعمل', 'nav.features': 'المزايا', 'nav.stories': 'قصص', 'nav.me': 'أنا',
+    'hero.badge': 'تبادل مهارات مجاني لطلاب الجامعات',
+    'hero.t1': 'بادِل ما تعرفه', 'hero.t2': 'بما', 'hero.t3': 'تريد أن تتعلّمه.',
+    'hero.lead': 'يربطك Looply بزملاء يريدون مهاراتك ولديهم المهارات التي تبحث عنها. ساعة مقابل ساعة، بدون أي مال.',
+    'hero.cta': 'ابدأ التبادل', 'hero.demo': 'جرّب حسابًا تجريبيًا', 'hero.note': 'مجاني · بدون بطاقة · إعداد في دقيقتين',
+    'land.built': 'مصمَّم لطلاب جميع الأقسام',
+    'land.how': 'كيف يعمل', 'land.howTitle': 'من «أتمنى لو أعرف» إلى «أستطيع تعليم ذلك» في ثلاث خطوات',
+    'land.s1': 'أضف مهاراتك', 'land.s1d': 'أضف ما يمكنك تعليمه وما تريد تعلّمه، ويقترح الذكاء الاصطناعي مهارات من نبذتك.',
+    'land.s2': 'احصل على مطابقة', 'land.s2d': 'يرتّب محرّكنا أفضل التبادلات الثنائية حسب المهارة والوقت والسمعة.',
+    'land.s3': 'تبادَل وتطوَّر', 'land.s3d': 'تحدّث، وخطّط للجلسات في استوديو التعلّم، واكسب الشهادات في جواز مهاراتك.',
+    'land.featTitle': 'كل ما يحتاجه التبادل في مكان واحد',
+    'f.msg': 'الرسائل', 'f.msgd': 'تحدّث مع شريكك وشارك الروابط والملاحظات والملفات.',
+    'f.studio': 'استوديو التعلّم', 'f.studiod': 'سبورة مشتركة ومهام وملاحظات لكل جلسة.',
+    'f.pass': 'جواز المهارات', 'f.passd': 'شهادات وتزكيات وإنجازات.',
+    'f.ana': 'التحليلات', 'f.anad': 'تابع تقدّمك واحصل على ملخّص مهاراتك السنوي.',
+    'f.match': 'مطابقة ذكية', 'f.matchd': 'تبادلات ثنائية وسلاسل ثلاثية وسبب واضح لكل مطابقة.',
+    'f.lang': 'لغتك', 'f.langd': 'استخدم Looply بالإنجليزية أو الأردية أو العربية.',
+    'land.storiesTitle': 'ماذا يقول الطلاب بعد التبادل',
+    'land.ctaTitle': 'مهاراتك هي العملة.', 'land.ctaText': 'سجّل، وأضف مهارتين، واكتشف من ينتظر التبادل معك.',
+    'stat.students': 'طالب', 'stat.skills': 'مهارة متاحة', 'stat.swaps': 'تبادل', 'stat.hours': 'ساعة تعلّم',
+    'swap.youTeach': 'أنت تعلّم', 'swap.teaches': 'يعلّم', 'swap.confirmed': 'تم تأكيد التبادل!', 'swap.confirmedText': 'أصبحتما شريكَي تعلّم. خطة الأسابيع الأربعة جاهزة في استوديو التعلّم.',
+    'market.eyebrow': 'سوق المهارات', 'market.title': 'ماذا تريد أن تتعلّم؟', 'market.skills': 'المهارات', 'market.students': 'الطلاب', 'market.all': 'الكل', 'market.filters': 'الفلاتر',
+    'market.searchSkills': 'ابحث عن مهارة — Python، Figma…', 'market.searchStudents': 'ابحث عن طلاب بالمهارة أو الاسم أو القسم…',
+    'matches.eyebrow': 'مطابقة المهارات', 'matches.title': 'مطابقاتك', 'matches.sub': 'مرتّبة حسب التوافق الثنائي ومستوى المعلّم والأيام المشتركة والسمعة.',
+    'matches.perfect': 'تبادلات مثالية', 'matches.mutual': 'تبادلات مثالية', 'matches.learn': 'يمكنهم تعليمك', 'matches.teach': 'يريدون مهاراتك', 'matches.related': 'ذات صلة', 'matches.chains': 'سلاسل التبادل',
+    'swaps.eyebrow': 'لوحة التبادلات', 'swaps.title': 'تبادلاتك', 'swaps.pending': 'قيد الانتظار', 'swaps.active': 'نشطة', 'swaps.completed': 'مكتملة', 'swaps.closed': 'مرفوضة وملغاة',
+    'btn.propose': 'اقترح تبادلًا', 'btn.profile': 'الملف', 'btn.accept': 'قبول', 'btn.decline': 'رفض', 'btn.withdraw': 'سحب', 'btn.studio': 'افتح الاستوديو', 'btn.message': 'رسالة',
+    'btn.logSession': 'سجّل جلسة', 'btn.complete': 'إنهاء', 'btn.rate': 'قيّم', 'btn.certificate': 'شهادة', 'btn.send': 'إرسال', 'btn.save': 'حفظ', 'btn.findMatches': 'ابحث عن مطابقات',
+    'msg.title': 'الرسائل', 'msg.empty': 'اختر محادثة', 'msg.placeholder': 'اكتب رسالة…', 'msg.share': 'شارك موردًا', 'msg.link': 'رابط', 'msg.file': 'ملف',
+    'studio.title': 'استوديو التعلّم', 'studio.board': 'السبورة', 'studio.tasks': 'المهام', 'studio.notes': 'ملاحظات الجلسات', 'studio.plan': 'خطة التعلّم',
+    'pass.title': 'جواز المهارات', 'pass.certs': 'الشهادات', 'pass.endorse': 'التزكيات', 'pass.ach': 'الإنجازات',
+    'ana.title': 'التحليلات', 'ana.sub': 'تقدّمك في التعلّم بنظرة واحدة.', 'ana.wrapped': 'شغّل ملخّص مهاراتي',
+  },
+};
+
+const LangCtx = createContext({ lang: 'en', t: (k) => D.en[k] || k, setLang: () => {} });
+export const useT = () => useContext(LangCtx);
+
+export function LangProvider({ children }) {
+  const [lang, setLang] = useState(() => { try { return localStorage.getItem('lang') || 'en'; } catch { return 'en'; } });
+  useEffect(() => {
+    const l = LANGS.find(x => x.code === lang) || LANGS[0];
+    document.documentElement.lang = l.code;
+    document.documentElement.dir = l.dir;
+    try { localStorage.setItem('lang', l.code); } catch {}
+  }, [lang]);
+  const t = (k) => D[lang]?.[k] ?? D.en[k] ?? k;
+  return <LangCtx.Provider value={{ lang, setLang, t }}>{children}</LangCtx.Provider>;
+}
